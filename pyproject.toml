@@ -1,0 +1,19 @@
+[project]
+name = "fabricaHub_backEnd"
+version = "0.1.0"
+description = "Default template for PDM package"
+authors = [
+    {name = "Matheus Zenere", email = "matheus.vidal.zenere@gmail.com"},
+]
+dependencies = [
+    "django>=6.1.4",
+    "djangorestframework>=3.18.3",
+    "python-dotenv>=1.2.4",
+]
+requires-python = "==3.12.*"
+readme = "README.md"
+license = {text = "MIT"}
+
+
+[tool.pdm]
+distribution = false
