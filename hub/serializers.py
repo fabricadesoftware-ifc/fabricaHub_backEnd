@@ -1,6 +1,6 @@
 from rest_framework import serializers
 
-from .models import Area, Curso, Funcao
+from .models import Area, Curso, Funcao, Prioridade
 
 
 class AreaSerializer(serializers.ModelSerializer):
@@ -24,4 +24,12 @@ class FuncaoSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Funcao
+        fields = "__all__"
+
+
+class PrioridadeSerializer(serializers.ModelSerializer):
+    """Serializer para o model Prioridade."""
+
+    class Meta:
+        model = Prioridade
         fields = "__all__"

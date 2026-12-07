@@ -48,3 +48,18 @@ class Funcao(models.Model):
 
     def __str__(self) -> str:
         return self.descricao
+
+
+class Prioridade(models.Model):
+    """Nível de prioridade com cor identificadora."""
+
+    descricao = models.CharField(max_length=45)
+    cor = models.CharField(max_length=45)
+
+    class Meta:
+        verbose_name = "Prioridade"
+        verbose_name_plural = "Prioridades"
+        ordering = ["descricao"]
+
+    def __str__(self) -> str:
+        return self.descricao
