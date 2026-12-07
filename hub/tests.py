@@ -3,14 +3,14 @@ from django.urls import reverse
 from rest_framework import status
 from rest_framework.test import APITestCase
 
-from .models import Area
+from .models import Area, Curso
 
 
 class AdminRegistrationTests(APITestCase):
     """Garante que os models estão registrados no Django Admin."""
 
     def test_models_registered_in_admin(self):
-        for model in (Area,):
+        for model in (Area, Curso):
             self.assertIn(model, admin.site._registry)
 
 
@@ -56,3 +56,49 @@ class AreaCRUDTests(APITestCase):
 
         res = self.client.get(reverse("area-detail", args=[9999]))
         self.assertEqual(res.status_code, status.HTTP_404_NOT_FOUND)
+
+
+class CursoCRUDTests(APITestCase):
+    """Valida o CRUD completo, FK nullable e SET_NULL de Curso (#16)."""
+
+    def setUp(self):
+        self.list_url = reverse("curso-list")
+        self.area = Area.objects.create(area="Informática")
+
+    def test_create_with_and_without_area_and_crud(self):
+        res = self.client.post(
+            self.list_url,
+            {"nome": "BSI", "id_area": self.area.id},
+            format="json",
+        )
+        self.assertEqual(res.status_code, status.HTTP_201_CREATED)
+        curso_id = res.data["id"]
+        self.assertEqual(res.data["id_area"], self.area.id)
+        self.assertEqual(str(Curso.objects.get(id=curso_id)), "BSI")
+
+        res_null = self.client.post(
+            self.list_url,
+            {"nome": "Redes", "id_area": None},
+            format="json",
+        )
+        self.assertEqual(res_null.status_code, status.HTTP_201_CREATED)
+        self.assertIsNone(res_null.data["id_area"])
+
+        self.area.delete()
+        curso = Curso.objects.get(id=curso_id)
+        self.assertIsNone(curso.id_area)
+
+        detail_url = reverse("curso-detail", args=[curso_id])
+        res = self.client.patch(detail_url, {"nome": "Sistemas de Info"}, format="json")
+        self.assertEqual(res.status_code, status.HTTP_200_OK)
+        self.assertEqual(res.data["nome"], "Sistemas de Info")
+
+        res = self.client.delete(detail_url)
+        self.assertEqual(res.status_code, status.HTTP_204_NO_CONTENT)
+
+    def test_curso_validation_errors(self):
+        res = self.client.post(self.list_url, {"nome": "BSI", "id_area": 9999}, format="json")
+        self.assertEqual(res.status_code, status.HTTP_400_BAD_REQUEST)
+
+        res = self.client.post(self.list_url, {"nome": "x" * 46}, format="json")
+        self.assertEqual(res.status_code, status.HTTP_400_BAD_REQUEST)

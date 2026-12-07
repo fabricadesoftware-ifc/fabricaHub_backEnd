@@ -1,6 +1,6 @@
 from rest_framework import serializers
 
-from .models import Area
+from .models import Area, Curso
 
 
 class AreaSerializer(serializers.ModelSerializer):
@@ -8,4 +8,12 @@ class AreaSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Area
+        fields = "__all__"
+
+
+class CursoSerializer(serializers.ModelSerializer):
+    """Serializer para o model Curso."""
+
+    class Meta:
+        model = Curso
         fields = "__all__"

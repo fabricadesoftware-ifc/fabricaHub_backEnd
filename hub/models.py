@@ -13,3 +13,24 @@ class Area(models.Model):
 
     def __str__(self) -> str:
         return self.area
+
+
+class Curso(models.Model):
+    """Curso vinculado a uma área."""
+
+    nome = models.CharField(max_length=45)
+    id_area = models.ForeignKey(
+        Area,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="cursos",
+    )
+
+    class Meta:
+        verbose_name = "Curso"
+        verbose_name_plural = "Cursos"
+        ordering = ["nome"]
+
+    def __str__(self) -> str:
+        return self.nome
