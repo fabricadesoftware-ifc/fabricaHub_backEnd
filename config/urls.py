@@ -16,7 +16,13 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from rest_framework.routers import DefaultRouter 
+from hub.views import PrioridadeViewSet
+
+router = DefaultRouter()
+router.register(r'prioridades', PrioridadeViewSet)
 
 urlpatterns = [
     path('admin/', admin.site.urls),
 ]
+

@@ -17,3 +17,9 @@ license = {text = "MIT"}
 
 [tool.pdm]
 distribution = false
+
+[tool.pdm.scripts]
+dev = 'python manage.py runserver'
+pre_migrate = 'python manage.py makemigrations'
+migrate  = 'python manage.py migrate'
+admin = 'python manage.py createsuperuser'

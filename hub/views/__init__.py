@@ -1,0 +1,1 @@
+from .prioridade import PrioridadeViewSet
