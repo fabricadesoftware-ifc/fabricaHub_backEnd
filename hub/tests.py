@@ -3,14 +3,14 @@ from django.urls import reverse
 from rest_framework import status
 from rest_framework.test import APITestCase
 
-from .models import Area, Curso
+from .models import Area, Curso, Funcao
 
 
 class AdminRegistrationTests(APITestCase):
     """Garante que os models estão registrados no Django Admin."""
 
     def test_models_registered_in_admin(self):
-        for model in (Area, Curso):
+        for model in (Area, Curso, Funcao):
             self.assertIn(model, admin.site._registry)
 
 
@@ -102,3 +102,56 @@ class CursoCRUDTests(APITestCase):
 
         res = self.client.post(self.list_url, {"nome": "x" * 46}, format="json")
         self.assertEqual(res.status_code, status.HTTP_400_BAD_REQUEST)
+
+
+class SimpleCatalogCRUDMixin:
+    """Helper de teste para models com CRUD padrão e validação de max_length=45."""
+
+    url_name = None
+    model = None
+    create_payload = None
+    update_payload = None
+    str_field = None
+
+    def test_crud_flow(self):
+        list_url = reverse(f"{self.url_name}-list")
+
+        res = self.client.post(list_url, self.create_payload, format="json")
+        self.assertEqual(res.status_code, status.HTTP_201_CREATED)
+        obj_id = res.data["id"]
+        obj = self.model.objects.get(id=obj_id)
+        self.assertEqual(str(obj), self.create_payload[self.str_field])
+
+        res = self.client.get(list_url)
+        self.assertEqual(res.status_code, status.HTTP_200_OK)
+        self.assertEqual(len(res.data), 1)
+
+        detail_url = reverse(f"{self.url_name}-detail", args=[obj_id])
+        res = self.client.get(detail_url)
+        self.assertEqual(res.status_code, status.HTTP_200_OK)
+
+        res = self.client.put(detail_url, self.update_payload, format="json")
+        self.assertEqual(res.status_code, status.HTTP_200_OK)
+        for key, value in self.update_payload.items():
+            self.assertEqual(res.data[key], value)
+
+        res = self.client.delete(detail_url)
+        self.assertEqual(res.status_code, status.HTTP_204_NO_CONTENT)
+        self.assertEqual(self.model.objects.count(), 0)
+
+    def test_validation_errors(self):
+        list_url = reverse(f"{self.url_name}-list")
+        res = self.client.post(list_url, {}, format="json")
+        self.assertEqual(res.status_code, status.HTTP_400_BAD_REQUEST)
+
+        oversized = {k: "z" * 46 for k in self.create_payload}
+        res = self.client.post(list_url, oversized, format="json")
+        self.assertEqual(res.status_code, status.HTTP_400_BAD_REQUEST)
+
+
+class FuncaoCRUDTests(SimpleCatalogCRUDMixin, APITestCase):
+    url_name = "funcao"
+    model = Funcao
+    create_payload = {"descricao": "Backend"}
+    update_payload = {"descricao": "Fullstack"}
+    str_field = "descricao"

@@ -1,7 +1,7 @@
 from rest_framework import viewsets
 
-from .models import Area, Curso
-from .serializers import AreaSerializer, CursoSerializer
+from .models import Area, Curso, Funcao
+from .serializers import AreaSerializer, CursoSerializer, FuncaoSerializer
 
 
 class AreaViewSet(viewsets.ModelViewSet):
@@ -16,3 +16,10 @@ class CursoViewSet(viewsets.ModelViewSet):
 
     queryset = Curso.objects.select_related("id_area").all()
     serializer_class = CursoSerializer
+
+
+class FuncaoViewSet(viewsets.ModelViewSet):
+    """CRUD completo para Funcao."""
+
+    queryset = Funcao.objects.all()
+    serializer_class = FuncaoSerializer

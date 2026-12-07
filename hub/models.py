@@ -34,3 +34,17 @@ class Curso(models.Model):
 
     def __str__(self) -> str:
         return self.nome
+
+
+class Funcao(models.Model):
+    """Função desempenhada por membros ou associada a tarefas."""
+
+    descricao = models.CharField(max_length=45)
+
+    class Meta:
+        verbose_name = "Função"
+        verbose_name_plural = "Funções"
+        ordering = ["descricao"]
+
+    def __str__(self) -> str:
+        return self.descricao
