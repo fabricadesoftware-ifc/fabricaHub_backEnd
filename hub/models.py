@@ -63,3 +63,18 @@ class Prioridade(models.Model):
 
     def __str__(self) -> str:
         return self.descricao
+
+
+class Label(models.Model):
+    """Etiqueta de categorização de tarefas."""
+
+    descricao = models.CharField(max_length=45)
+    cor = models.CharField(max_length=45)
+
+    class Meta:
+        verbose_name = "Label"
+        verbose_name_plural = "Labels"
+        ordering = ["descricao"]
+
+    def __str__(self) -> str:
+        return self.descricao

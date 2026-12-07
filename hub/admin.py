@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Area, Curso, Funcao, Prioridade
+from .models import Area, Curso, Funcao, Label, Prioridade
 
 
 @admin.register(Area)
@@ -24,5 +24,11 @@ class FuncaoAdmin(admin.ModelAdmin):
 
 @admin.register(Prioridade)
 class PrioridadeAdmin(admin.ModelAdmin):
+    list_display = ("id", "descricao", "cor")
+    search_fields = ("descricao", "cor")
+
+
+@admin.register(Label)
+class LabelAdmin(admin.ModelAdmin):
     list_display = ("id", "descricao", "cor")
     search_fields = ("descricao", "cor")
