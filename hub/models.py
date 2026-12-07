@@ -78,3 +78,18 @@ class Label(models.Model):
 
     def __str__(self) -> str:
         return self.descricao
+
+
+class Tecnologia(models.Model):
+    """Tecnologia utilizada nos projetos."""
+
+    descricao = models.CharField(max_length=45)
+    icone = models.CharField(max_length=45)
+
+    class Meta:
+        verbose_name = "Tecnologia"
+        verbose_name_plural = "Tecnologias"
+        ordering = ["descricao"]
+
+    def __str__(self) -> str:
+        return self.descricao

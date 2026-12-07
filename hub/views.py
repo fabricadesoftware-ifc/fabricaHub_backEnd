@@ -1,12 +1,13 @@
 from rest_framework import viewsets
 
-from .models import Area, Curso, Funcao, Label, Prioridade
+from .models import Area, Curso, Funcao, Label, Prioridade, Tecnologia
 from .serializers import (
     AreaSerializer,
     CursoSerializer,
     FuncaoSerializer,
     LabelSerializer,
     PrioridadeSerializer,
+    TecnologiaSerializer,
 )
 
 
@@ -43,3 +44,10 @@ class LabelViewSet(viewsets.ModelViewSet):
 
     queryset = Label.objects.all()
     serializer_class = LabelSerializer
+
+
+class TecnologiaViewSet(viewsets.ModelViewSet):
+    """CRUD completo para Tecnologia."""
+
+    queryset = Tecnologia.objects.all()
+    serializer_class = TecnologiaSerializer

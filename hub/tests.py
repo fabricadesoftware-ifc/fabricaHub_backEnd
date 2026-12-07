@@ -3,14 +3,14 @@ from django.urls import reverse
 from rest_framework import status
 from rest_framework.test import APITestCase
 
-from .models import Area, Curso, Funcao, Label, Prioridade
+from .models import Area, Curso, Funcao, Label, Prioridade, Tecnologia
 
 
 class AdminRegistrationTests(APITestCase):
     """Garante que os models estão registrados no Django Admin."""
 
     def test_models_registered_in_admin(self):
-        for model in (Area, Curso, Funcao, Prioridade, Label):
+        for model in (Area, Curso, Funcao, Prioridade, Label, Tecnologia):
             self.assertIn(model, admin.site._registry)
 
 
@@ -170,4 +170,12 @@ class LabelCRUDTests(SimpleCatalogCRUDMixin, APITestCase):
     model = Label
     create_payload = {"descricao": "bug", "cor": "#D73A4A"}
     update_payload = {"descricao": "enhancement", "cor": "#A2EEEF"}
+    str_field = "descricao"
+
+
+class TecnologiaCRUDTests(SimpleCatalogCRUDMixin, APITestCase):
+    url_name = "tecnologia"
+    model = Tecnologia
+    create_payload = {"descricao": "Django", "icone": "django-plain"}
+    update_payload = {"descricao": "Python", "icone": "python-plain"}
     str_field = "descricao"

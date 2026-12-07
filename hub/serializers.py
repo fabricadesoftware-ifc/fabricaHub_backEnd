@@ -1,6 +1,6 @@
 from rest_framework import serializers
 
-from .models import Area, Curso, Funcao, Label, Prioridade
+from .models import Area, Curso, Funcao, Label, Prioridade, Tecnologia
 
 
 class AreaSerializer(serializers.ModelSerializer):
@@ -40,4 +40,12 @@ class LabelSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Label
+        fields = "__all__"
+
+
+class TecnologiaSerializer(serializers.ModelSerializer):
+    """Serializer para o model Tecnologia."""
+
+    class Meta:
+        model = Tecnologia
         fields = "__all__"
